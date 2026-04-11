@@ -1,4 +1,4 @@
 use serde::{Deserialize, Serialize};
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct FlowNodeGroup {} //TBA
+pub struct FlowNodeGroup {}

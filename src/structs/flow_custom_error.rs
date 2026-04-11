@@ -1,4 +1,10 @@
+use super::{FlowConnector, FlowCustomErrorMessage};
 use serde::{Deserialize, Serialize};
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct FlowCustomError {} //TBA
+pub struct FlowCustomError {
+    pub description: Option<String>,
+    pub connector: FlowConnector,
+    #[serde(rename = "customErrorMessages")]
+    pub custom_error_messages: Vec<FlowCustomErrorMessage>,
+}

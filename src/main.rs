@@ -1,4 +1,4 @@
-use metamorflow::structs::flow;
+use metamorflow::structs::Flow;
 
 fn main() {
     println!("Hello, world!");

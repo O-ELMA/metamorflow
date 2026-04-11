@@ -1,5 +1,3 @@
-use serde::{Deserialize, Serialize};
-
 use super::{
     FlowActionCall, FlowApexPluginCall, FlowAssignment, FlowChoice, FlowCollectionFilterCriteria,
     FlowCollectionProcessor, FlowConstant, FlowCustomError, FlowCustomProperty, FlowDecision,
@@ -9,6 +7,7 @@ use super::{
     FlowScreen, FlowStage, FlowStart, FlowStep, FlowSubflow, FlowTextTemplate, FlowTransform,
     FlowVariable, FlowVersionStatus, FlowWait,
 };
+use serde::{Deserialize, Serialize};
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct Flow {

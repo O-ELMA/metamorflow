@@ -1,0 +1,18 @@
+use super::FlowElementReferenceOrValue;
+use serde::{Deserialize, Serialize};
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct FlowCondition {
+    #[serde(rename = "aggregationOperator")]
+    pub aggregation_operator: Option<String>,
+    #[serde(rename = "conditionLogic")]
+    pub condition_logic: Option<String>,
+    #[serde(rename = "conditionType")]
+    pub condition_type: Option<String>,
+    pub conditions: Vec<FlowCondition>,
+    #[serde(rename = "leftValueReference")]
+    pub left_value_reference: String,
+    pub operator: String,
+    #[serde(rename = "rightValue")]
+    pub right_value: Option<FlowElementReferenceOrValue>,
+}
