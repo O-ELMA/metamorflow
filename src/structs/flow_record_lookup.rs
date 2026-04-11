@@ -13,19 +13,19 @@ pub struct FlowRecordLookup {
     pub fault_connector: Option<FlowConnector>,
     #[serde(rename = "filterLogic")]
     pub filter_logic: Option<String>,
-    pub filters: Vec<FlowRecordFilter>,
+    pub filters: Option<Vec<FlowRecordFilter>>,
     #[serde(rename = "getFirstRecordOnly")]
     pub get_first_record_only: Option<bool>,
     pub limit: Option<FlowElementReferenceOrValue>,
     pub object: Option<String>,
     #[serde(rename = "outputAssignments")]
-    pub output_assignments: Vec<FlowOutputFieldAssignment>,
+    pub output_assignments: Option<Vec<FlowOutputFieldAssignment>>,
     #[serde(rename = "outputReference")]
     pub output_reference: Option<String>,
     #[serde(rename = "queriedFields")]
-    pub queried_fields: Vec<String>,
+    pub queried_fields: Option<Vec<String>>,
     #[serde(rename = "relatedRecords")]
-    pub related_records: Vec<FlowRelatedRecordLookup>,
+    pub related_records: Option<Vec<FlowRelatedRecordLookup>>,
     #[serde(rename = "sortField")]
     pub sort_field: Option<String>,
     #[serde(rename = "sortOrder")]

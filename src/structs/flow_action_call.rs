@@ -7,14 +7,14 @@ use serde::{Deserialize, Serialize};
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct FlowActionCall {
     #[serde(rename = "actionCallPaths")]
-    pub action_call_paths: Vec<FlowActionCallPath>,
+    pub action_call_paths: Option<Vec<FlowActionCallPath>>,
     #[serde(rename = "actionName")]
     pub action_name: String,
     #[serde(rename = "actionType")]
     pub action_type: String,
     pub connector: Option<FlowConnector>,
     #[serde(rename = "dataTypeMappings")]
-    pub data_type_mappings: Vec<FlowDataTypeMapping>,
+    pub data_type_mappings: Option<Vec<FlowDataTypeMapping>>,
     #[serde(rename = "einsteinDecidePath")]
     pub einstein_decide_path: Option<String>,
     #[serde(rename = "faultConnector")]
@@ -31,7 +31,7 @@ pub struct FlowActionCall {
     #[serde(rename = "offsetUnit")]
     pub offset_unit: Option<String>,
     #[serde(rename = "outputParameters")]
-    pub output_parameters: Vec<FlowActionCallOutputParameter>,
+    pub output_parameters: Option<Vec<FlowActionCallOutputParameter>>,
     #[serde(rename = "storeOutputAutomatically")]
     pub store_output_automatically: Option<bool>,
     #[serde(rename = "timeoutConnector")]

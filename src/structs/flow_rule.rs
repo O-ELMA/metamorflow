@@ -1,11 +1,11 @@
 use super::{
-    flow_attribute::FlowAttribute, flow_condition::FlowCondition, flow_connector::FlowConnector,
+    FlowAttribute, FlowCondition, FlowConnector,
 };
 use serde::{Deserialize, Serialize};
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct FlowRule {
-    pub attributes: Vec<FlowAttribute>,
+    pub attributes: Option<Vec<FlowAttribute>>,
     #[serde(rename = "conditionLogic")]
     pub condition_logic: Option<String>,
     pub conditions: Vec<FlowCondition>,

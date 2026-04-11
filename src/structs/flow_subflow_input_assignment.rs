@@ -4,5 +4,5 @@ use serde::{Deserialize, Serialize};
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct FlowSubflowInputAssignment {
     pub name: String,
-    pub value: FlowElementReferenceOrValue,
+    pub value: Option<FlowElementReferenceOrValue>,
 }

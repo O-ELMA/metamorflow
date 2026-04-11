@@ -14,12 +14,12 @@ pub struct FlowRecordCreate {
     pub fault_connector: Option<FlowConnector>,
     #[serde(rename = "filterLogic")]
     pub filter_logic: Option<String>,
-    pub filters: Vec<FlowRecordFilter>,
+    pub filters: Option<Vec<FlowRecordFilter>>,
     #[serde(rename = "inputAssignments")]
-    pub input_assignments: Vec<FlowInputFieldAssignment>,
+    pub input_assignments: Option<Vec<FlowInputFieldAssignment>>,
     #[serde(rename = "inputReference")]
     pub input_reference: Option<String>,
-    pub object: String,
+    pub object: Option<String>,
     #[serde(rename = "operationMultMatchingRecords")]
     pub operation_mult_matching_records: Option<String>,
     #[serde(rename = "operationOneMatchingRecord")]

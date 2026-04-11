@@ -7,9 +7,9 @@ pub struct FlowSubflow {
     #[serde(rename = "flowName")]
     pub flow_name: String,
     #[serde(rename = "inputAssignments")]
-    pub input_assignments: Vec<FlowSubflowInputAssignment>,
+    pub input_assignments: Option<Vec<FlowSubflowInputAssignment>>,
     #[serde(rename = "outputAssignments")]
-    pub output_assignments: Vec<FlowSubflowOutputAssignment>,
+    pub output_assignments: Option<Vec<FlowSubflowOutputAssignment>>,
     #[serde(rename = "storeOutputAutomatically")]
-    pub store_output_automatically: bool,
+    pub store_output_automatically: Option<bool>,
 }

@@ -3,7 +3,7 @@ use serde::{Deserialize, Serialize};
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct FlowDecision {
-    pub attributes: Vec<FlowAttribute>,
+    pub attributes: Option<Vec<FlowAttribute>>,
     #[serde(rename = "defaultConnector")]
     pub default_connector: Option<FlowConnector>,
     #[serde(rename = "defaultConnectorLabel")]

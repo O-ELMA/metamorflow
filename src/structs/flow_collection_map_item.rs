@@ -7,5 +7,5 @@ pub struct FlowCollectionMapItem {
     #[serde(rename = "assignToFieldReference")]
     pub assign_to_field_reference: String,
     pub operator: FlowAssignmentOperator,
-    pub value: FlowElementReferenceOrValue,
+    pub value: Option<FlowElementReferenceOrValue>,
 }

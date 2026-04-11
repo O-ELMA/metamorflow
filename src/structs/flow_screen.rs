@@ -3,7 +3,7 @@ use serde::{Deserialize, Serialize};
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct FlowScreen {
-    pub actions: Vec<FlowScreenAction>,
+    pub actions: Option<Vec<FlowScreenAction>>,
     #[serde(rename = "allowBack")]
     pub allow_back: Option<bool>,
     #[serde(rename = "allowFinish")]
@@ -30,6 +30,6 @@ pub struct FlowScreen {
     #[serde(rename = "stageReference")]
     pub stage_reference: Option<FlowElementReferenceOrValue>,
     #[serde(rename = "styleSettings")]
-    pub style_settings: Vec<String>, // FlowScreenStyleSetting[] - TBD
-    pub triggers: Vec<String>, // FlowScreenTrigger[] - TBD
+    pub style_settings: Option<Vec<String>>, // FlowScreenStyleSetting[] - TBD
+    pub triggers: Option<Vec<String>>, // FlowScreenTrigger[] - TBD
 }

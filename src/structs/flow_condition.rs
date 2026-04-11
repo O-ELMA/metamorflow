@@ -9,7 +9,7 @@ pub struct FlowCondition {
     pub condition_logic: Option<String>,
     #[serde(rename = "conditionType")]
     pub condition_type: Option<String>,
-    pub conditions: Vec<FlowCondition>,
+    pub conditions: Option<Vec<FlowCondition>>,
     #[serde(rename = "leftValueReference")]
     pub left_value_reference: String,
     pub operator: String,

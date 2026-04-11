@@ -6,8 +6,8 @@ pub struct FlowRecordDelete {
     pub connector: Option<FlowConnector>,
     #[serde(rename = "faultConnector")]
     pub fault_connector: Option<FlowConnector>,
-    pub filters: Vec<FlowRecordFilter>,
+    pub filters: Option<Vec<FlowRecordFilter>>,
     #[serde(rename = "inputReference")]
     pub input_reference: Option<String>,
-    pub object: String,
+    pub object: Option<String>,
 }
