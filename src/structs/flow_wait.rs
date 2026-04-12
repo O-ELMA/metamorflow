@@ -3,6 +3,7 @@ use serde::{Deserialize, Serialize};
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct FlowWait {
+    pub name: String,
     #[serde(rename = "defaultConnector")]
     pub default_connector: Option<FlowConnector>,
     #[serde(rename = "defaultConnectorLabel")]

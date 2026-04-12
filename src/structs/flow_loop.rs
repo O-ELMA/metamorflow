@@ -3,6 +3,7 @@ use serde::{Deserialize, Serialize};
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct FlowLoop {
+    pub name: String,
     #[serde(rename = "assignNextValueToReference")]
     pub assign_next_value_to_reference: Option<String>,
     #[serde(rename = "collectionReference")]

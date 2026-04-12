@@ -3,6 +3,7 @@ use serde::{Deserialize, Serialize};
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct FlowTransform {
+    pub name: String,
     #[serde(rename = "apexClass")]
     pub apex_class: Option<String>,
     pub connector: Vec<FlowConnector>,

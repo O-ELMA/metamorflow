@@ -6,6 +6,7 @@ use serde::{Deserialize, Serialize};
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct FlowOrchestratedStage {
+    pub name: String,
     pub connector: Option<FlowConnector>,
     #[serde(rename = "exitActionInputParameters")]
     pub exit_action_input_parameters: Option<Vec<FlowStageStepExitActionInputParameter>>,

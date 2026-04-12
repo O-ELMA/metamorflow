@@ -3,6 +3,7 @@ use serde::{Deserialize, Serialize};
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct FlowSubflow {
+    pub name: String,
     pub connector: Option<FlowConnector>,
     #[serde(rename = "flowName")]
     pub flow_name: String,

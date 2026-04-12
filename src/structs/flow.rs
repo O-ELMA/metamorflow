@@ -1,11 +1,12 @@
+use std::collections::{HashMap, HashSet};
 use super::{
     FlowActionCall, FlowApexPluginCall, FlowAssignment, FlowChoice, FlowCollectionFilterCriteria,
     FlowCollectionProcessor, FlowConstant, FlowCustomError, FlowCustomProperty, FlowDecision,
     FlowDynamicChoiceSet, FlowEnvironment, FlowExitRule, FlowExperiment, FlowFormula, FlowLoop,
-    FlowMetadataValue, FlowNodeGroup, FlowOrchestratedStage, FlowProcessType, FlowRecordCreate,
-    FlowRecordDelete, FlowRecordLookup, FlowRecordRollback, FlowRecordUpdate, FlowRunInMode,
-    FlowScreen, FlowStage, FlowStart, FlowStep, FlowSubflow, FlowTextTemplate, FlowTransform,
-    FlowVariable, FlowVersionStatus, FlowWait,
+    FlowMetadataValue, FlowNodeGroup, FlowNodeKind, FlowOrchestratedStage, FlowProcessType,
+    FlowRecordCreate, FlowRecordDelete, FlowRecordLookup, FlowRecordRollback, FlowRecordUpdate,
+    FlowRunInMode, FlowScreen, FlowStage, FlowStart, FlowStep, FlowSubflow, FlowTextTemplate,
+    FlowTransform, FlowVariable, FlowVersionStatus, FlowWait, ProcessedFlow,
 };
 use serde::{Deserialize, Serialize};
 
@@ -61,7 +62,7 @@ pub struct Flow {
     #[serde(rename = "processMetadataValues")]
     pub process_metadata_values: Option<Vec<FlowMetadataValue>>,
     #[serde(rename = "processType")]
-    pub process_type: Option<FlowProcessType>,
+    pub process_type: FlowProcessType,
     #[serde(rename = "recordCreates")]
     pub record_creates: Option<Vec<FlowRecordCreate>>,
     #[serde(rename = "recordDeletes")]
@@ -77,7 +78,7 @@ pub struct Flow {
     pub screens: Option<Vec<FlowScreen>>,
     pub segment: Option<String>,
     pub stages: Option<Vec<FlowStage>>,
-    pub start: Option<Vec<FlowStart>>,
+    pub start: FlowStart,
     #[serde(rename = "startElementReference")]
     pub start_element_reference: Option<String>,
     pub status: Option<FlowVersionStatus>,
@@ -92,4 +93,107 @@ pub struct Flow {
     pub trigger_order: Option<i32>,
     pub variables: Option<Vec<FlowVariable>>,
     pub waits: Option<Vec<FlowWait>>,
+}
+
+impl Flow {
+    // We support only Record-triggered flows; Auto-launched flows, and Schedueled flows
+    pub fn is_convertable(self: &Self) -> bool {
+        self.screens.is_none() && self.process_type.is_convertable()
+    }
+
+    pub fn preprocess(self) -> ProcessedFlow {
+        let mut node_map = HashMap::new();
+
+        if let Some(ref items) = self.action_calls {
+            for (i, item) in items.iter().enumerate() {
+                node_map.insert(item.name.clone(), FlowNodeKind::ActionCall(i));
+            }
+        }
+        if let Some(ref items) = self.apex_plugin_calls {
+            for (i, item) in items.iter().enumerate() {
+                node_map.insert(item.name.clone(), FlowNodeKind::ApexPluginCall(i));
+            }
+        }
+        if let Some(ref items) = self.assignments {
+            for (i, item) in items.iter().enumerate() {
+                node_map.insert(item.name.clone(), FlowNodeKind::Assignment(i));
+            }
+        }
+        if let Some(ref items) = self.collection_processors {
+            for (i, item) in items.iter().enumerate() {
+                node_map.insert(item.name.clone(), FlowNodeKind::CollectionProcessor(i));
+            }
+        }
+        if let Some(ref items) = self.decisions {
+            for (i, item) in items.iter().enumerate() {
+                node_map.insert(item.name.clone(), FlowNodeKind::Decision(i));
+            }
+        }
+        if let Some(ref items) = self.loops {
+            for (i, item) in items.iter().enumerate() {
+                node_map.insert(item.name.clone(), FlowNodeKind::Loop(i));
+            }
+        }
+        if let Some(ref items) = self.orchestrated_stages {
+            for (i, item) in items.iter().enumerate() {
+                node_map.insert(item.name.clone(), FlowNodeKind::OrchestratedStage(i));
+            }
+        }
+        if let Some(ref items) = self.record_creates {
+            for (i, item) in items.iter().enumerate() {
+                node_map.insert(item.name.clone(), FlowNodeKind::RecordCreate(i));
+            }
+        }
+        if let Some(ref items) = self.record_deletes {
+            for (i, item) in items.iter().enumerate() {
+                node_map.insert(item.name.clone(), FlowNodeKind::RecordDelete(i));
+            }
+        }
+        if let Some(ref items) = self.record_lookups {
+            for (i, item) in items.iter().enumerate() {
+                node_map.insert(item.name.clone(), FlowNodeKind::RecordLookup(i));
+            }
+        }
+        if let Some(ref items) = self.record_rollbacks {
+            for (i, item) in items.iter().enumerate() {
+                node_map.insert(item.name.clone(), FlowNodeKind::RecordRollback(i));
+            }
+        }
+        if let Some(ref items) = self.record_updates {
+            for (i, item) in items.iter().enumerate() {
+                node_map.insert(item.name.clone(), FlowNodeKind::RecordUpdate(i));
+            }
+        }
+        if let Some(ref items) = self.screens {
+            for (i, item) in items.iter().enumerate() {
+                node_map.insert(item.name.clone(), FlowNodeKind::Screen(i));
+            }
+        }
+        if let Some(ref items) = self.steps {
+            for (i, item) in items.iter().enumerate() {
+                node_map.insert(item.name.clone(), FlowNodeKind::Step(i));
+            }
+        }
+        if let Some(ref items) = self.subflows {
+            for (i, item) in items.iter().enumerate() {
+                node_map.insert(item.name.clone(), FlowNodeKind::Subflow(i));
+            }
+        }
+        if let Some(ref items) = self.transforms {
+            for (i, item) in items.iter().enumerate() {
+                node_map.insert(item.name.clone(), FlowNodeKind::Transform(i));
+            }
+        }
+        if let Some(ref items) = self.waits {
+            for (i, item) in items.iter().enumerate() {
+                node_map.insert(item.name.clone(), FlowNodeKind::Wait(i));
+            }
+        }
+
+        ProcessedFlow {
+            flow: self,
+            node_map,
+            visited: HashSet::new(),
+        }
+    }
 }

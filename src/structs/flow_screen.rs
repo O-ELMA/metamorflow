@@ -3,6 +3,7 @@ use serde::{Deserialize, Serialize};
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct FlowScreen {
+    pub name: String,
     pub actions: Option<Vec<FlowScreenAction>>,
     #[serde(rename = "allowBack")]
     pub allow_back: Option<bool>,

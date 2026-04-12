@@ -3,6 +3,7 @@ use serde::{Deserialize, Serialize};
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct FlowApexPluginCall {
+    pub name: String,
     #[serde(rename = "apexClass")]
     pub apex_class: String,
     pub connector: Option<FlowConnector>,

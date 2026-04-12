@@ -5,5 +5,5 @@ pub struct FlowConnector {
     #[serde(rename = "isGoTo")]
     pub is_go_to: Option<bool>,
     #[serde(rename = "targetReference")]
-    pub target_reference: Option<String>,
+    pub target_reference: String,
 }

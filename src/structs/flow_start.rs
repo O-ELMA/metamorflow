@@ -14,7 +14,7 @@ pub struct FlowStart {
     pub activation_template: Option<String>,
     #[serde(rename = "capabilityTypes")]
     pub capability_types: Option<Vec<FlowCapability>>,
-    pub connector: Option<FlowConnector>,
+    pub connector: FlowConnector,
     #[serde(rename = "conditionLogic")]
     pub condition_logic: Option<String>,
     pub conditions: Option<Vec<FlowCondition>>,
