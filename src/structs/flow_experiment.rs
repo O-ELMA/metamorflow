@@ -1,4 +1,4 @@
-use super::flow_experiment_path::FlowExperimentPath;
+use super::FlowExperimentPath;
 use serde::{Deserialize, Serialize};
 
 #[derive(Debug, Clone, Serialize, Deserialize)]

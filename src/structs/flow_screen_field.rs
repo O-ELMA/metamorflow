@@ -1,6 +1,7 @@
 use super::{
     FlowDataTypeMapping, FlowElementReferenceOrValue, FlowInputValidationRule,
-    FlowScreenFieldInputParameter, FlowScreenFieldOutputParameter, FlowScreenFieldStyleProperties,
+    FlowRegionContainerType, FlowScreenFieldInputParameter, FlowScreenFieldInputsRevisited,
+    FlowScreenFieldOutputParameter, FlowScreenFieldStyleProperties, FlowScreenFieldType,
     FlowVisibilityRule,
 };
 use serde::{Deserialize, Serialize};
@@ -23,13 +24,13 @@ pub struct FlowScreenField {
     #[serde(rename = "fieldText")]
     pub field_text: Option<String>,
     #[serde(rename = "fieldType")]
-    pub field_type: String,
+    pub field_type: FlowScreenFieldType,
     #[serde(rename = "helpText")]
     pub help_text: Option<String>,
     #[serde(rename = "inputParameters")]
     pub input_parameters: Option<Vec<FlowScreenFieldInputParameter>>,
     #[serde(rename = "inputsOnNextNavToAssocScrn")]
-    pub inputs_on_next_nav_to_assoc_scrn: Option<String>,
+    pub inputs_on_next_nav_to_assoc_scrn: Option<FlowScreenFieldInputsRevisited>,
     #[serde(rename = "isRequired")]
     pub is_required: Option<bool>,
     #[serde(rename = "isVisible")]
@@ -39,7 +40,7 @@ pub struct FlowScreenField {
     #[serde(rename = "outputParameters")]
     pub output_parameters: Option<Vec<FlowScreenFieldOutputParameter>>,
     #[serde(rename = "regionContainerType")]
-    pub region_container_type: Option<String>,
+    pub region_container_type: Option<FlowRegionContainerType>,
     pub scale: Option<i32>,
     #[serde(rename = "sourceTemplateApiName")]
     pub source_template_api_name: Option<String>,

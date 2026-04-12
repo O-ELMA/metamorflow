@@ -1,5 +1,4 @@
-use super::FlowAssignmentOperator;
-use super::FlowElementReferenceOrValue;
+use super::{FlowAssignmentOperator, FlowElementReferenceOrValue};
 use serde::{Deserialize, Serialize};
 
 #[derive(Debug, Clone, Serialize, Deserialize)]

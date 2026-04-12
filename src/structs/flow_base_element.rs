@@ -1,4 +1,4 @@
-use super::flow_metadata_value::FlowMetadataValue;
+use super::FlowMetadataValue;
 use serde::{Deserialize, Serialize};
 
 #[derive(Debug, Clone, Serialize, Deserialize)]

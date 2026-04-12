@@ -1,4 +1,4 @@
-use super::flow_connector::FlowConnector;
+use super::{FlowScheduledPathOffsetUnit, FlowScheduledPathTimeSource, FlowScheduledPathType, FlowConnector};
 use serde::{Deserialize, Serialize};
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -10,11 +10,11 @@ pub struct FlowScheduledPath {
     #[serde(rename = "offsetNumber")]
     pub offset_number: Option<i32>,
     #[serde(rename = "offsetUnit")]
-    pub offset_unit: Option<String>,
+    pub offset_unit: Option<FlowScheduledPathOffsetUnit>,
     #[serde(rename = "pathType")]
-    pub path_type: Option<String>,
+    pub path_type: Option<FlowScheduledPathType>,
     #[serde(rename = "recordField")]
     pub record_field: Option<String>,
     #[serde(rename = "timeSource")]
-    pub time_source: Option<String>,
+    pub time_source: Option<FlowScheduledPathTimeSource>,
 }

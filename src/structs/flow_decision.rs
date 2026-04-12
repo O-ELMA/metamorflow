@@ -1,4 +1,4 @@
-use super::{flow_attribute::FlowAttribute, flow_connector::FlowConnector, flow_rule::FlowRule};
+use super::{FlowAttribute, FlowConnector, FlowRule};
 use serde::{Deserialize, Serialize};
 
 #[derive(Debug, Clone, Serialize, Deserialize)]

@@ -1,9 +1,9 @@
 use super::{
-    flow_action_call::FlowActionCall, flow_capability::FlowCapability,
-    flow_condition::FlowCondition, flow_connector::FlowConnector,
-    flow_data_type_mapping::FlowDataTypeMapping, flow_record_filter::FlowRecordFilter,
-    flow_schedule::FlowSchedule, flow_scheduled_path::FlowScheduledPath,
-    flow_start_input_parameter::FlowStartInputParameter,
+    FlowActionCall, FlowCapability,
+    FlowCondition, FlowConnector,
+    FlowDataTypeMapping, FlowRecordFilter,
+    FlowSchedule, FlowScheduledPath,
+    FlowStartInputParameter, FlowEntryType, FlowTriggerType, RecordTriggerType
 };
 use serde::{Deserialize, Serialize};
 
@@ -25,7 +25,7 @@ pub struct FlowStart {
     #[serde(rename = "doesRequireRecordChangedToMeetCriteria")]
     pub does_require_record_changed_to_meet_criteria: Option<bool>,
     #[serde(rename = "entryType")]
-    pub entry_type: Option<String>,
+    pub entry_type: Option<FlowEntryType>,
     #[serde(rename = "eventName")]
     pub event_name: Option<String>,
     #[serde(rename = "eventType")]
@@ -47,7 +47,7 @@ pub struct FlowStart {
     #[serde(rename = "publishSegment")]
     pub publish_segment: Option<bool>,
     #[serde(rename = "recordTriggerType")]
-    pub record_trigger_type: Option<String>,
+    pub record_trigger_type: Option<RecordTriggerType>,
     pub schedule: Option<FlowSchedule>,
     #[serde(rename = "scheduledPaths")]
     pub scheduled_paths: Option<Vec<FlowScheduledPath>>,
@@ -61,7 +61,7 @@ pub struct FlowStart {
     #[serde(rename = "triggeringDataModelObjectPath")]
     pub triggering_data_model_object_path: Option<String>,
     #[serde(rename = "triggerType")]
-    pub trigger_type: Option<String>,
+    pub trigger_type: Option<FlowTriggerType>,
     #[serde(rename = "versionString")]
     pub version_string: Option<String>,
 }

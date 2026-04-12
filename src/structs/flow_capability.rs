@@ -1,4 +1,4 @@
-use super::flow_capability_input::FlowCapabilityInput;
+use super::FlowCapabilityInput;
 use serde::{Deserialize, Serialize};
 
 #[derive(Debug, Clone, Serialize, Deserialize)]

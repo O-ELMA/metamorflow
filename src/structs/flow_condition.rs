@@ -1,4 +1,4 @@
-use super::FlowElementReferenceOrValue;
+use super::{FlowComparisonOperator, FlowElementReferenceOrValue};
 use serde::{Deserialize, Serialize};
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -12,7 +12,7 @@ pub struct FlowCondition {
     pub conditions: Option<Vec<FlowCondition>>,
     #[serde(rename = "leftValueReference")]
     pub left_value_reference: String,
-    pub operator: String,
+    pub operator: FlowComparisonOperator,
     #[serde(rename = "rightValue")]
     pub right_value: Option<FlowElementReferenceOrValue>,
 }

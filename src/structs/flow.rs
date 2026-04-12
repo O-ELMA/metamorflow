@@ -1,4 +1,3 @@
-use std::collections::{HashMap, HashSet};
 use super::{
     FlowActionCall, FlowApexPluginCall, FlowAssignment, FlowChoice, FlowCollectionFilterCriteria,
     FlowCollectionProcessor, FlowConstant, FlowCustomError, FlowCustomProperty, FlowDecision,
@@ -9,6 +8,7 @@ use super::{
     FlowTransform, FlowVariable, FlowVersionStatus, FlowWait, ProcessedFlow,
 };
 use serde::{Deserialize, Serialize};
+use std::collections::{HashMap, HashSet};
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct Flow {

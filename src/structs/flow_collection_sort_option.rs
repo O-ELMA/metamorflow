@@ -1,3 +1,4 @@
+use super::SortOrder;
 use serde::{Deserialize, Serialize};
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -7,5 +8,5 @@ pub struct FlowCollectionSortOption {
     #[serde(rename = "sortField")]
     pub sort_field: Option<String>,
     #[serde(rename = "sortOrder")]
-    pub sort_order: Option<String>, // SortOrder enum: Asc, Desc
+    pub sort_order: Option<SortOrder>,
 }

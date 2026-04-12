@@ -1,5 +1,4 @@
 use serde::{Deserialize, Serialize};
-
 use super::FlowElementReferenceOrValue;
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
