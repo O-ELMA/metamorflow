@@ -4,6 +4,7 @@ use serde::{Deserialize, Serialize};
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct FlowRecordCreate {
     pub name: String,
+    pub label: String,
     #[serde(rename = "assignRecordIdToReference")]
     pub assign_record_id_to_reference: Option<String>,
     pub connector: Option<FlowConnector>,

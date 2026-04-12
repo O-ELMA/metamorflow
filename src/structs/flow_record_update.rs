@@ -4,6 +4,7 @@ use serde::{Deserialize, Serialize};
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct FlowRecordUpdate {
     pub name: String,
+    pub label: String,
     pub connector: Option<FlowConnector>,
     #[serde(rename = "faultConnector")]
     pub fault_connector: Option<FlowConnector>,

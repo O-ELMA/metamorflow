@@ -3,6 +3,7 @@ use serde::{Deserialize, Serialize};
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct FlowDynamicChoiceSet {
+    pub name: String,
     #[serde(rename = "collectionReference")]
     pub collection_reference: Option<String>,
     #[serde(rename = "dataType")]

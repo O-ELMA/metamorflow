@@ -3,6 +3,7 @@ use serde::{Deserialize, Serialize};
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct FlowFormula {
+    pub name: String,
     #[serde(rename = "dataType")]
     pub data_type: Option<FlowDataType>,
     pub expression: String,

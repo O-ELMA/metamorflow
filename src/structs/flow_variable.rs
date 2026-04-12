@@ -1,8 +1,9 @@
-use super::{FlowElementReferenceOrValue, FlowDataType};
+use super::{FlowDataType, FlowElementReferenceOrValue};
 use serde::{Deserialize, Serialize};
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct FlowVariable {
+    pub name: String,
     #[serde(rename = "apexClass")]
     pub apex_class: Option<String>,
     #[serde(rename = "dataType")]

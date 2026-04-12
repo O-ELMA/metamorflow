@@ -7,6 +7,7 @@ use serde::{Deserialize, Serialize};
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct FlowActionCall {
     pub name: String,
+    pub label: String,
     #[serde(rename = "actionCallPaths")]
     pub action_call_paths: Option<Vec<FlowActionCallPath>>,
     #[serde(rename = "actionName")]

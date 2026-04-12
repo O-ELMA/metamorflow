@@ -7,6 +7,7 @@ use serde::{Deserialize, Serialize};
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct FlowRecordLookup {
     pub name: String,
+    pub label: String,
     #[serde(rename = "assignNullValuesIfNoRecordsFound")]
     pub assign_null_values_if_no_records_found: Option<bool>,
     pub connector: Option<FlowConnector>,

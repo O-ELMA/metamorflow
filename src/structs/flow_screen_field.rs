@@ -8,6 +8,7 @@ use serde::{Deserialize, Serialize};
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct FlowScreenField {
+    pub name: String,
     #[serde(rename = "choiceReferences")]
     pub choice_references: Option<Vec<String>>,
     #[serde(rename = "dataType")]
