@@ -1,0 +1,10 @@
+use super::FlowConnector;
+use serde::{Deserialize, Serialize};
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct FlowRecordRollback {
+    pub name: String,
+    pub connector: Option<FlowConnector>,
+}
+
+
