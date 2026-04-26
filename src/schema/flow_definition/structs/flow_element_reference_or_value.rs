@@ -37,3 +37,52 @@ pub struct FlowElementReferenceOrValue {
     #[serde(rename = "transformValueReference")]
     pub transform_value_reference: Option<String>,
 }
+
+impl FlowElementReferenceOrValue {
+    pub fn to_apex(&self) -> Option<String> {
+        if let Some(ref v) = self.apex_value {
+            return Some(v.clone());
+        }
+        if let Some(v) = self.boolean_value {
+            return Some(v.to_string());
+        }
+        if let Some(ref v) = self.number_value {
+            return Some(v.to_string());
+        }
+        if let Some(ref v) = self.string_value {
+            return Some(format!("'{}'", v.replace('\'', "\\'")));
+        }
+        if let Some(ref v) = self.date_value {
+            return Some(format!("Date.valueOf('{}')", v));
+        }
+        if let Some(ref v) = self.time_value {
+            let parts: Vec<&str> = v.split(|c| c == ':' || c == '.').collect();
+            if parts.len() >= 4 {
+                let hour = parts[0];
+                let minute = parts[1];
+                let second = parts[2];
+                let millis = parts[3].trim_end_matches('Z');
+                return Some(format!(
+                    "Time.newInstance({}, {}, {}, {})",
+                    hour, minute, second, millis
+                ));
+            }
+        }
+        if let Some(ref v) = self.date_time_value {
+            return Some(format!("DateTime.valueOf('{}')", v));
+        }
+        if let Some(ref v) = self.element_reference {
+            return Some(v.clone());
+        }
+        if let Some(ref v) = self.sobject_value {
+            return Some(v.clone());
+        }
+        if let Some(ref v) = self.complex_value {
+            return Some(v.clone());
+        }
+        if let Some(ref v) = self.setup_reference {
+            return Some(v.clone());
+        }
+        None
+    }
+}
