@@ -63,4 +63,8 @@ pub struct FlowStart {
     pub version_string: Option<String>,
 }
 
-
+impl FlowStart {
+    pub fn to_apex(self: &Self) -> String {
+        !todo!()
+    }
+}

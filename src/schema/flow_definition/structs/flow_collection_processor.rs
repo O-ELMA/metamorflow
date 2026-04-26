@@ -23,3 +23,9 @@ pub struct FlowCollectionProcessor {
     #[serde(rename = "sortOptions")]
     pub sort_options: Option<Vec<FlowCollectionSortOption>>,
 }
+
+impl FlowCollectionProcessor {
+    pub fn to_apex(self: &Self) -> String {
+        todo!()
+    }
+}

@@ -36,4 +36,8 @@ pub struct FlowRecordCreate {
     pub upsert_standard_id_field: Option<String>,
 }
 
-
+impl FlowRecordCreate {
+    pub fn to_apex(self: &Self) -> String {
+        todo!()
+    }
+}

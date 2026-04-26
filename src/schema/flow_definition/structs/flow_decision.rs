@@ -12,3 +12,9 @@ pub struct FlowDecision {
     pub default_connector_label: String,
     pub rules: Vec<FlowRule>,
 }
+
+impl FlowDecision {
+    pub fn to_apex(self: &Self) -> String {
+        todo!()
+    }
+}

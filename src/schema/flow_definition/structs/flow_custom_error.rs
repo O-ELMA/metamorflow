@@ -8,3 +8,9 @@ pub struct FlowCustomError {
     #[serde(rename = "customErrorMessages")]
     pub custom_error_messages: Vec<FlowCustomErrorMessage>,
 }
+
+impl FlowCustomError {
+    pub fn to_apex(self: &Self) -> String {
+        todo!()
+    }
+}

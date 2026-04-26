@@ -46,4 +46,8 @@ pub struct FlowActionCall {
     pub version_string: Option<String>,
 }
 
-
+impl FlowActionCall {
+    pub fn to_apex(self: &Self) -> String {
+        todo!()
+    }
+}

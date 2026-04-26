@@ -7,4 +7,8 @@ pub struct FlowRecordRollback {
     pub connector: Option<FlowConnector>,
 }
 
-
+impl FlowRecordRollback {
+    pub fn to_apex(self: &Self) -> String {
+        todo!()
+    }
+}

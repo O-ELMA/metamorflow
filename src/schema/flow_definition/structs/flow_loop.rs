@@ -17,4 +17,8 @@ pub struct FlowLoop {
     pub no_more_values_connector: Option<FlowConnector>,
 }
 
-
+impl FlowLoop {
+    pub fn to_apex(self: &Self) -> String {
+        todo!()
+    }
+}

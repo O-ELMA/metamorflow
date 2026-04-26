@@ -16,4 +16,8 @@ pub struct FlowRecordUpdate {
     pub object: Option<String>,
 }
 
-
+impl FlowRecordUpdate {
+    pub fn to_apex(self: &Self) -> String {
+        todo!()
+    }
+}

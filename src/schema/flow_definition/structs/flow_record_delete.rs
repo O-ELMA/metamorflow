@@ -14,4 +14,8 @@ pub struct FlowRecordDelete {
     pub object: Option<String>,
 }
 
-
+impl FlowRecordDelete {
+    pub fn to_apex(self: &Self) -> String {
+        todo!()
+    }
+}

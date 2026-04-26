@@ -36,4 +36,8 @@ pub struct FlowRecordLookup {
     pub store_output_automatically: Option<bool>,
 }
 
-
+impl FlowRecordLookup {
+    pub fn to_apex(self: &Self) -> String {
+        todo!()
+    }
+}

@@ -10,4 +10,8 @@ pub struct FlowFormula {
     pub scale: Option<i32>,
 }
 
-
+impl FlowFormula {
+    pub fn to_apex(self: &Self) -> String {
+        todo!()
+    }
+}
