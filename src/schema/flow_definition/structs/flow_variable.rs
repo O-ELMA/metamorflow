@@ -48,7 +48,7 @@ impl FlowVariable {
                 .object_type
                 .as_ref()
                 .map(|s| s.as_str())
-                .unwrap_or("SObject")
+                .unwrap_or("UndefinedSObject")
                 .to_string(),
             FlowDataType::String => "String".to_string(),
             FlowDataType::Time => "Time".to_string(),

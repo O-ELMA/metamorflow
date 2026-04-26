@@ -56,7 +56,12 @@ No other tooling (no clippy, rustfmt, pre-commit, CI, workspace).
 - **Keep logic on the domain struct** — When a struct has domain knowledge (e.g., `FlowStart` knows whether it's a trigger or class), put the methods on that struct (`to_apex()`, `is_trigger()`, `entry_method()`). Don't duplicate that logic in a separate codegen module. The codegen module orchestrates; the structs own their behavior.
 - **Prefer simple booleans over single-purpose enums** — Use `is_trigger() -> bool` instead of `artifact_kind() -> SomeEnum` when the enum only has two variants and the caller already has its own enum (`CodegenOutput`). Avoid creating types that merely mirror a boolean decision.
 - **Single entry point, no convenience wrappers** — One `generate()` function is enough. Don't create parallel convenience functions (e.g., `generate_trigger()`) that just delegate to the main entry point. If the caller needs to discriminate, they match on the output enum.
-- **Meaningful fallbacks, not generic defaults** — Use `unwrap_or("UnknownSObject")` instead of `unwrap_or("SObject")`. Use `flow.label` as a name fallback instead of a hardcoded `"FlowName"`. Make it obvious when a value is a placeholder.
+- **Meaningful fallbacks, not generic defaults** — Use `unwrap_or("UndefinedSObject")` instead of `unwrap_or("SObject")`. Use `flow.label` as a name fallback instead of a hardcoded `"FlowName"`. Make it obvious when a value is a placeholder.
 - **Don't duplicate context that structs already hold** — If `FlowStart` already knows `trigger_type` and `object`, don't copy those into `CodegenContext`. The context struct should only hold what the struct methods can't provide (indent level, variable registry).
 - **`to_apex()` methods take parameters when needed** — `FlowStart::to_apex(&self, name)` takes the class/trigger name because the struct doesn't own it. Don't force a no-arg signature if the struct doesn't have all the data.
 - **No unnecessary `Default` impls** — Don't implement `Default` for structs that are always constructed via `::new()` or explicitly. Only add `Default` when there's a clear zero-value that callers would actually use.
+
+## Rules
+
+- Write the code implementation only. Test are UNWANTED.
+- Each implementation of a `to_apex()` code generation should be implemented as part of 

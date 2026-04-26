@@ -104,7 +104,7 @@ impl Flow {
         self.screens.is_none() && self.process_type.is_convertable()
     }
 
-    pub fn preprocess(self) -> ProcessedFlow {
+    pub fn preprocess(&self) -> ProcessedFlow<'_> {
         let mut node_map = HashMap::new();
 
         if let Some(ref items) = self.action_calls {
@@ -125,6 +125,11 @@ impl Flow {
         if let Some(ref items) = self.collection_processors {
             for (i, item) in items.iter().enumerate() {
                 node_map.insert(item.name.clone(), FlowNodeKind::CollectionProcessor(i));
+            }
+        }
+        if let Some(ref items) = self.custom_errors {
+            for (i, item) in items.iter().enumerate() {
+                node_map.insert(item.name.clone(), FlowNodeKind::CustomError(i));
             }
         }
         if let Some(ref items) = self.decisions {

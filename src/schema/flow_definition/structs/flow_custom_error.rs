@@ -3,6 +3,7 @@ use serde::{Deserialize, Serialize};
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct FlowCustomError {
+    pub name: String,
     pub description: Option<String>,
     pub connector: FlowConnector,
     #[serde(rename = "customErrorMessages")]

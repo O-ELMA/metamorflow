@@ -76,7 +76,7 @@ impl FlowStart {
 
     /// Returns the opening line of the Apex shell (class or trigger declaration).
     pub fn to_apex(&self, name: &str) -> String {
-        let object = self.object.as_deref().unwrap_or("UnknownSObject");
+        let object = self.object.as_deref().unwrap_or("UndefinedSObject");
 
         match self.trigger_type {
             Some(FlowTriggerType::RecordBeforeSave) => {
@@ -99,7 +99,7 @@ impl FlowStart {
     /// `input_params` are additional method parameters from flow input variables/constants.
     /// `has_output` controls whether the return type is `Map<String, Object>` (true) or `void` (false).
     pub fn entry_method(&self, input_params: &[String], has_output: bool) -> String {
-        let object = self.object.as_deref().unwrap_or("SObject");
+        let object = self.object.as_deref().unwrap_or("UndefinedSObject");
         let return_type = if has_output { "Map<String, Object>" } else { "void" };
 
         match self.trigger_type {

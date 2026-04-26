@@ -5,8 +5,6 @@ use std::collections::HashMap;
 pub struct CodegenContext {
     pub indent: usize,
     pub variables: HashMap<String, FlowDataType>,
-    pub trigger_object: Option<String>,
-    pub trigger_type: Option<crate::schema::flow_definition::enums::FlowTriggerType>,
 }
 
 impl CodegenContext {
@@ -14,8 +12,6 @@ impl CodegenContext {
         Self {
             indent: 0,
             variables: HashMap::new(),
-            trigger_object: None,
-            trigger_type: None,
         }
     }
 
@@ -32,10 +28,14 @@ impl CodegenContext {
     pub fn indented_line(&self, content: &str) -> String {
         format!("{}{}\n", "    ".repeat(self.indent), content)
     }
-}
 
-impl Default for CodegenContext {
-    fn default() -> Self {
-        Self::new()
+    /// Indents all lines in a multi-line block of text.
+    pub fn indented_block(&self, content: &str) -> String {
+        let indent_str = "    ".repeat(self.indent);
+        content
+            .lines()
+            .map(|line| format!("{}{}\n", indent_str, line))
+            .collect::<String>()
     }
 }
+

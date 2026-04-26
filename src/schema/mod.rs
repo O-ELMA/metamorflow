@@ -163,7 +163,7 @@ pub mod flow_definition {
         pub use flow_custom_error_message::FlowCustomErrorMessage;
         pub use flow_custom_property::FlowCustomProperty;
         pub use flow_data_type_mapping::FlowDataTypeMapping;
-        pub use flow_decision::FlowDecision;
+        pub use flow_decision::{FlowDecision, DecisionBranch};
         pub use flow_dynamic_choice_set::FlowDynamicChoiceSet;
         pub use flow_element::FlowElement;
         pub use flow_element_reference_or_value::FlowElementReferenceOrValue;
@@ -175,7 +175,7 @@ pub mod flow_definition {
         pub use flow_inline_transform::FlowInlineTransform;
         pub use flow_input_field_assignment::FlowInputFieldAssignment;
         pub use flow_input_validation_rule::FlowInputValidationRule;
-        pub use flow_loop::FlowLoop;
+        pub use flow_loop::{FlowLoop, LoopIterationData};
         pub use flow_metadata_value::FlowMetadataValue;
         pub use flow_node::FlowNode;
         pub use flow_node_group::FlowNodeGroup;

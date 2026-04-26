@@ -8,6 +8,7 @@ pub enum FlowNodeKind {
     ApexPluginCall(usize),
     Assignment(usize),
     CollectionProcessor(usize),
+    CustomError(usize),
     Decision(usize),
     Loop(usize),
     OrchestratedStage(usize),
@@ -33,6 +34,7 @@ impl FlowNodeKind {
             FlowNodeKind::CollectionProcessor(i) => {
                 &flow.collection_processors.as_ref().unwrap()[*i].name
             }
+            FlowNodeKind::CustomError(i) => &flow.custom_errors.as_ref().unwrap()[*i].name,
             FlowNodeKind::Decision(i) => &flow.decisions.as_ref().unwrap()[*i].name,
             FlowNodeKind::Loop(i) => &flow.loops.as_ref().unwrap()[*i].name,
             FlowNodeKind::OrchestratedStage(i) => {
@@ -65,6 +67,7 @@ impl FlowNodeKind {
                 .get(*i)?
                 .connector
                 .as_ref(),
+            FlowNodeKind::CustomError(i) => Some(&flow.custom_errors.as_ref()?.get(*i)?.connector),
             FlowNodeKind::Decision(i) => Some(&flow.decisions.as_ref()?.get(*i)?.default_connector),
             FlowNodeKind::Loop(i) => flow.loops.as_ref()?.get(*i)?.next_value_connector.as_ref(),
             FlowNodeKind::OrchestratedStage(i) => flow
@@ -116,26 +119,26 @@ impl FlowNodeKind {
     }
 }
 
-pub struct ProcessedFlow {
-    pub flow: Flow,
+pub struct ProcessedFlow<'a> {
+    pub flow: &'a Flow,
     pub node_map: HashMap<String, FlowNodeKind>,
     pub(crate) visited: HashSet<String>,
 }
 
-impl ProcessedFlow {
+impl ProcessedFlow<'_> {
     pub fn start(&mut self) -> &str {
         self.visited.clear();
         &self.flow.start.connector.target_reference
     }
 
     pub fn next(&mut self, current_name: &str) -> Option<String> {
+        self.visited.insert(current_name.to_string());
         let kind = self.node_map.get(current_name)?;
         let connector = kind.connector(&self.flow)?;
         let next_name = connector.target_reference.clone();
         if self.visited.contains(&next_name) {
             return None;
         }
-        self.visited.insert(current_name.to_string());
         Some(next_name)
     }
 
@@ -217,5 +220,74 @@ impl ProcessedFlow {
             }
             _ => vec![],
         }
+    }
+
+    /// Find the first node where multiple branch paths from this decision converge.
+    /// Returns None if fewer than 2 branches share a common reachable node.
+    pub fn find_decision_convergence(&self, decision_name: &str) -> Option<String> {
+        let branches = self.get_decision_branches(decision_name);
+        if branches.len() < 2 {
+            return None;
+        }
+
+        // Walk forward from each branch target, collecting reachable nodes
+        let mut paths: Vec<Vec<String>> = Vec::new();
+        for (_, target, _) in &branches {
+            if target.is_empty() {
+                continue;
+            }
+            let mut path = Vec::new();
+            let mut current = target.clone();
+            loop {
+                path.push(current.clone());
+                let kind = match self.node_map.get(&current) {
+                    Some(k) => *k,
+                    None => break,
+                };
+                let next = kind.connector(self.flow).map(|c| c.target_reference.clone());
+                match next {
+                    Some(n) if !n.is_empty() => current = n,
+                    _ => break,
+                }
+            }
+            if !path.is_empty() {
+                paths.push(path);
+            }
+        }
+
+        if paths.len() < 2 {
+            return None;
+        }
+
+        // Count how many branch paths contain each node
+        let mut node_path_counts: HashMap<&str, usize> = HashMap::new();
+        for path in &paths {
+            let mut seen: HashSet<&str> = HashSet::new();
+            for node in path {
+                if seen.insert(node) {
+                    *node_path_counts.entry(node).or_insert(0) += 1;
+                }
+            }
+        }
+
+        // Return the first node (in path order) that appears in >= 2 branches
+        for path in &paths {
+            for node in path {
+                if node_path_counts.get(node.as_str()).copied().unwrap_or(0) >= 2 {
+                    return Some(node.clone());
+                }
+            }
+        }
+
+        None
+    }
+
+    /// Follow the primary connector from a node without checking the visited set.
+    /// Returns the next node name, or None if terminal / not found.
+    pub fn peek_next(&self, name: &str) -> Option<String> {
+        let kind = self.node_map.get(name)?;
+        kind.connector(self.flow)
+            .map(|c| c.target_reference.clone())
+            .filter(|s| !s.is_empty())
     }
 }
