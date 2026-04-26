@@ -1,4 +1,7 @@
-use metamorflow::schema::{flow_definition::structs::Flow, codegen::ProcessedFlow};
+use metamorflow::schema::{
+    codegen::{CodegenOutput, generate, ProcessedFlow},
+    flow_definition::structs::Flow,
+};
 use serde_xml_rs::from_str;
 use std::fs;
 
@@ -14,27 +17,15 @@ fn main() {
     // if !flow.is_convertable() { return }
     // println!("Success:\n{:?}", flow);
     println!("________________________\n");
-    let mut class = String::new();
 
-    flow.constants
-        .clone()
-        .unwrap_or_default()
-        .iter()
-        .for_each(|c| class.push_str(format!("{}\n", c.to_apex()).as_str()));
-    flow.text_templates
-        .clone()
-        .unwrap_or_default()
-        .iter()
-        .for_each(|tt| class.push_str(format!("{}\n", tt.to_apex()).as_str()));
-
-    flow.variables
-        .clone()
-        .unwrap_or_default()
-        .iter()
-        .filter(|v| !v.name.contains("currentItem_"))
-        .for_each(|v| class.push_str(format!("{}\n", v.to_apex()).as_str()));
-
-    println!("class :\n{:?}", class);
+    match generate(&flow) {
+        CodegenOutput::Class { name, content } => {
+            println!("Apex Class ({}):\n{}", name, content);
+        }
+        CodegenOutput::Trigger { name, content } => {
+            println!("Apex Trigger ({}):\n{}", name, content);
+        }
+    }
     println!("________________________\n");
 
     let mut processed = flow.preprocess();

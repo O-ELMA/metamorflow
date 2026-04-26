@@ -21,38 +21,63 @@ pub struct FlowVariable {
 }
 
 impl FlowVariable {
-    pub fn to_apex(self: &Self) -> String {
-        let base_type = match self.data_type {
+    pub fn is_input(&self) -> bool {
+        self.is_input.unwrap_or(false)
+    }
+
+    pub fn is_output(&self) -> bool {
+        self.is_output.unwrap_or(false)
+    }
+
+    fn base_type(&self) -> String {
+        match self.data_type {
             FlowDataType::Apex => self
                 .apex_class
                 .as_ref()
                 .map(|s| s.as_str())
-                .unwrap_or("Object"),
-            FlowDataType::Boolean => "Boolean",
-            FlowDataType::Currency => "Decimal",
-            FlowDataType::Date => "Date",
-            FlowDataType::DateTime => "DateTime",
-            FlowDataType::Multipicklist => "List<String>",
-            FlowDataType::Number => "Decimal",
-            FlowDataType::Picklist => "String",
+                .unwrap_or("Object")
+                .to_string(),
+            FlowDataType::Boolean => "Boolean".to_string(),
+            FlowDataType::Currency => "Decimal".to_string(),
+            FlowDataType::Date => "Date".to_string(),
+            FlowDataType::DateTime => "DateTime".to_string(),
+            FlowDataType::Multipicklist => "List<String>".to_string(),
+            FlowDataType::Number => "Decimal".to_string(),
+            FlowDataType::Picklist => "String".to_string(),
             FlowDataType::SObject => self
                 .object_type
                 .as_ref()
                 .map(|s| s.as_str())
-                .unwrap_or("SObject"),
-            FlowDataType::String => "String",
-            FlowDataType::Time => "Time",
-        };
+                .unwrap_or("SObject")
+                .to_string(),
+            FlowDataType::String => "String".to_string(),
+            FlowDataType::Time => "Time".to_string(),
+        }
+    }
 
+    pub fn apex_type(&self) -> String {
+        let base_type = self.base_type();
         let is_collection = self.is_collection.unwrap_or(false);
         let is_list_type = base_type.starts_with("List<");
 
-        let apex_type = if is_collection && !is_list_type {
+        if is_collection && !is_list_type {
             format!("List<{}>", base_type)
         } else {
-            base_type.to_string()
-        };
+            base_type
+        }
+    }
 
+    pub fn to_apex_argument(&self) -> String {
+        format!("{} {}", self.apex_type(), self.name)
+    }
+
+    pub fn to_apex_output_put(&self) -> String {
+        format!("result.put(\"{}\", {});", self.name, self.name)
+    }
+
+    pub fn to_apex(self: &Self) -> String {
+        let apex_type = self.apex_type();
+        let base_type = self.base_type();
         let mut result = format!("{} {}", apex_type, self.name);
 
         let has_explicit_value = self.value.as_ref().map_or(false, |v| v.to_apex().is_some());
@@ -63,10 +88,10 @@ impl FlowVariable {
                     result.push_str(&format!(" = {}", initializer));
                 }
             }
-        } else if is_collection || is_list_type {
+        } else if self.is_collection.unwrap_or(false) || apex_type.starts_with("List<") {
             result.push_str(&format!(" = new List<{}>();", base_type));
         } else if matches!(self.data_type, FlowDataType::SObject) || matches!(self.data_type, FlowDataType::Apex) {
-            result.push_str(&format!(" = new {}();", base_type));
+            result.push_str(&format!(" = new {}();", apex_type));
         }
 
         if !result.ends_with(";") {

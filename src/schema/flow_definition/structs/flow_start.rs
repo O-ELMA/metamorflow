@@ -2,6 +2,7 @@ use super::{
     FlowActionCall, FlowCapability, FlowCondition, FlowConnector, FlowDataTypeMapping, FlowRecordFilter, FlowSchedule, FlowScheduledPath, FlowStartInputParameter,
     super::enums::{FlowEntryType, FlowTriggerType, RecordTriggerType},
 };
+
 use serde::{Deserialize, Serialize};
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -64,7 +65,71 @@ pub struct FlowStart {
 }
 
 impl FlowStart {
-    pub fn to_apex(self: &Self) -> String {
-        !todo!()
+    pub fn is_trigger(&self) -> bool {
+        matches!(
+            self.trigger_type,
+            Some(FlowTriggerType::RecordBeforeSave)
+                | Some(FlowTriggerType::RecordAfterSave)
+                | Some(FlowTriggerType::RecordBeforeDelete)
+        )
+    }
+
+    /// Returns the opening line of the Apex shell (class or trigger declaration).
+    pub fn to_apex(&self, name: &str) -> String {
+        let object = self.object.as_deref().unwrap_or("UnknownSObject");
+
+        match self.trigger_type {
+            Some(FlowTriggerType::RecordBeforeSave) => {
+                format!("trigger {} on {} (before insert, before update) {{", name, object)
+            }
+            Some(FlowTriggerType::RecordAfterSave) => {
+                format!("trigger {} on {} (after insert, after update) {{", name, object)
+            }
+            Some(FlowTriggerType::RecordBeforeDelete) => {
+                format!("trigger {} on {} (before delete) {{", name, object)
+            }
+            _ => {
+                format!("public with sharing class {} {{", name)
+            }
+        }
+    }
+
+    /// Returns the entry point method for this flow start type.
+    ///
+    /// `input_params` are additional method parameters from flow input variables/constants.
+    /// `has_output` controls whether the return type is `Map<String, Object>` (true) or `void` (false).
+    pub fn entry_method(&self, input_params: &[String], has_output: bool) -> String {
+        let object = self.object.as_deref().unwrap_or("SObject");
+        let return_type = if has_output { "Map<String, Object>" } else { "void" };
+
+        match self.trigger_type {
+            Some(FlowTriggerType::RecordBeforeSave) | Some(FlowTriggerType::RecordAfterSave) => {
+                if input_params.is_empty() {
+                    format!(
+                        "public static {} execute(List<{}> newRecords, Map<Id, {}> oldMap)",
+                        return_type, object, object
+                    )
+                } else {
+                    format!(
+                        "public static {} execute(List<{}> newRecords, Map<Id, {}> oldMap, {})",
+                        return_type, object, object, input_params.join(", ")
+                    )
+                }
+            }
+            Some(FlowTriggerType::RecordBeforeDelete) => {
+                if input_params.is_empty() {
+                    format!("public static {} execute(List<{}> oldRecords)", return_type, object)
+                } else {
+                    format!("public static {} execute(List<{}> oldRecords, {})", return_type, object, input_params.join(", "))
+                }
+            }
+            _ => {
+                if input_params.is_empty() {
+                    format!("@InvocableMethod(label='Flow')\n    public static {} execute()", return_type)
+                } else {
+                    format!("@InvocableMethod(label='Flow')\n    public static {} execute({})", return_type, input_params.join(", "))
+                }
+            }
+        }
     }
 }
