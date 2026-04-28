@@ -9,3 +9,21 @@ pub struct FlowCustomErrorMessage {
     #[serde(rename = "isFieldError")]
     pub is_field_error: bool,
 }
+
+impl FlowCustomErrorMessage {
+    pub fn to_apex(&self) -> String {
+        let escaped = self.error_message.replace('\'', "\\'");
+        if self.is_field_error {
+            if let Some(ref field) = self.field_selection {
+                format!("newRecord.{}.addError('{}');", field, escaped)
+            } else {
+                format!(
+                    "newRecord.addError('{}'); // TODO: field_selection missing",
+                    escaped
+                )
+            }
+        } else {
+            format!("newRecord.addError('{}');", escaped)
+        }
+    }
+}

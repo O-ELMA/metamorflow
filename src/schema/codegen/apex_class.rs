@@ -70,6 +70,7 @@ fn generate_content(processed: &mut ProcessedFlow<'_>, name: &str) -> String {
         for v in variables {
             if !v.name.contains("currentItem_") {
                 ctx.variables.insert(v.name.clone(), v.data_type.clone());
+            ctx.is_collection.insert(v.name.clone(), v.is_collection.unwrap_or(false));
                 if !v.is_input() {
                     result.push_str(&ctx.indented_line(&v.to_apex()));
                 }
@@ -176,7 +177,7 @@ fn node_apex(
             None => None,
         },
         FlowNodeKind::Assignment(i) => match &flow.assignments {
-            Some(items) => items.get(i).map(|item| try_to_apex(&|| item.to_apex(), name)),
+            Some(items) => items.get(i).map(|item| try_to_apex(&|| item.to_apex(ctx), name)),
             None => None,
         },
         FlowNodeKind::CollectionProcessor(i) => match &flow.collection_processors {

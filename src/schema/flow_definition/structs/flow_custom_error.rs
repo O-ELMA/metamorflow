@@ -12,6 +12,10 @@ pub struct FlowCustomError {
 
 impl FlowCustomError {
     pub fn to_apex(self: &Self) -> String {
-        todo!()
+        self.custom_error_messages
+            .iter()
+            .map(|msg| msg.to_apex())
+            .collect::<Vec<_>>()
+            .join("\n")
     }
 }

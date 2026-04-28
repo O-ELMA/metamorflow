@@ -5,6 +5,7 @@ use std::collections::HashMap;
 pub struct CodegenContext {
     pub indent: usize,
     pub variables: HashMap<String, FlowDataType>,
+    pub is_collection: HashMap<String, bool>,
 }
 
 impl CodegenContext {
@@ -12,6 +13,7 @@ impl CodegenContext {
         Self {
             indent: 0,
             variables: HashMap::new(),
+            is_collection: HashMap::new(),
         }
     }
 

@@ -67,17 +67,35 @@ pub enum FlowConstantDataType {
     Time,
 }
 
-impl Serialize for FlowConstantDataType {
-    fn serialize<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        let s = match self {
+impl FlowConstantDataType {
+    fn as_str(&self) -> &'static str {
+        match self {
             Self::Boolean => "Boolean",
             Self::Currency => "Currency",
             Self::Date => "Date",
             Self::Number => "Number",
             Self::String => "String",
             Self::Time => "Time",
-        };
-        serializer.serialize_str(s)
+        }
+    }
+}
+
+impl Serialize for FlowConstantDataType {
+    fn serialize<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        serializer.serialize_str(&self.as_str())
+    }
+}
+
+impl std::fmt::Display for FlowConstantDataType {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(match self {
+            Self::Boolean => "Boolean",
+            Self::Currency => "Currency",
+            Self::Date => "Date",
+            Self::Number => "Number",
+            Self::String => "String",
+            Self::Time => "Time",
+        })
     }
 }
 

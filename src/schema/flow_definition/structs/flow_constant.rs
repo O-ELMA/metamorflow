@@ -11,13 +11,11 @@ pub struct FlowConstant {
 
 impl FlowConstant {
     pub fn to_apex(self: &Self) -> String {
-        let base_type = match self.data_type {
-            FlowConstantDataType::Boolean => "Boolean",
-            FlowConstantDataType::Currency => "Decimal",
-            FlowConstantDataType::Date => "Date",
-            FlowConstantDataType::Number => "Decimal",
-            FlowConstantDataType::String => "String",
-            FlowConstantDataType::Time => "Time",
+        let type_str = self.data_type.to_string();
+        let base_type = if type_str == "Currency" || type_str == "Number" {
+            "Decimal"
+        } else {
+            &type_str
         };
 
         let initializer = self

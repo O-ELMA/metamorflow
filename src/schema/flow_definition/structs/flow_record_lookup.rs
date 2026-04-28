@@ -1,5 +1,5 @@
 use super::{
-    super::enums::FlowRecordFilterOperator, FlowConnector, FlowElementReferenceOrValue,
+    super::enums::SortOrder, FlowConnector, FlowElementReferenceOrValue,
     FlowOutputFieldAssignment, FlowRecordFilter, FlowRelatedRecordLookup,
 };
 use serde::{Deserialize, Serialize};
@@ -31,42 +31,12 @@ pub struct FlowRecordLookup {
     #[serde(rename = "sortField")]
     pub sort_field: Option<String>,
     #[serde(rename = "sortOrder")]
-    pub sort_order: Option<String>,
+    pub sort_order: Option<SortOrder>,
     #[serde(rename = "storeOutputAutomatically")]
     pub store_output_automatically: Option<bool>,
 }
 
 impl FlowRecordLookup {
-    /// Formats a `FlowElementReferenceOrValue` for use in a SOQL WHERE clause.
-    /// Variable references get `:` prefix for inline SOQL bind variables.
-    fn soql_value(value: &FlowElementReferenceOrValue) -> Option<String> {
-        if let Some(ref v) = value.element_reference {
-            Some(format!(":{}", v))
-        } else {
-            value.to_apex()
-        }
-    }
-
-    /// Like `soql_value`, but wraps string literals with LIKE wildcard prefix/suffix.
-    fn like_value(
-        value: &FlowElementReferenceOrValue,
-        prefix: &str,
-        suffix: &str,
-    ) -> Option<String> {
-        if let Some(ref v) = value.element_reference {
-            Some(format!(":{}", v))
-        } else {
-            value.to_apex().map(|s| {
-                if s.starts_with('\'') && s.ends_with('\'') {
-                    let inner = &s[1..s.len() - 1];
-                    format!("'{}{}{}'", prefix, inner, suffix)
-                } else {
-                    s
-                }
-            })
-        }
-    }
-
     /// Replaces filter number tokens in filter_logic with actual filter conditions.
     ///
     /// When `filter_logic` is just "and" or "or" (case-insensitive, no numbers),
@@ -87,89 +57,6 @@ impl FlowRecordLookup {
                     result = result.replace(&n.to_string(), &filter_parts[n - 1]);
                 }
                 result
-            }
-        }
-    }
-
-    /// Formats a single `FlowRecordFilter` as a SOQL WHERE condition.
-    fn format_filter(filter: &FlowRecordFilter) -> String {
-        let field = &filter.field;
-
-        match filter.operator {
-            FlowRecordFilterOperator::IsNull => {
-                format!("{} = NULL", field)
-            }
-            FlowRecordFilterOperator::EqualTo => {
-                let val = filter
-                    .value
-                    .as_ref()
-                    .and_then(Self::soql_value)
-                    .unwrap_or_else(|| "null".to_string());
-                format!("{} = {}", field, val)
-            }
-            FlowRecordFilterOperator::NotEqualTo => {
-                let val = filter
-                    .value
-                    .as_ref()
-                    .and_then(Self::soql_value)
-                    .unwrap_or_else(|| "null".to_string());
-                format!("{} != {}", field, val)
-            }
-            FlowRecordFilterOperator::GreaterThan => {
-                let val = filter
-                    .value
-                    .as_ref()
-                    .and_then(Self::soql_value)
-                    .unwrap_or_else(|| "null".to_string());
-                format!("{} > {}", field, val)
-            }
-            FlowRecordFilterOperator::GreaterThanOrEqualTo => {
-                let val = filter
-                    .value
-                    .as_ref()
-                    .and_then(Self::soql_value)
-                    .unwrap_or_else(|| "null".to_string());
-                format!("{} >= {}", field, val)
-            }
-            FlowRecordFilterOperator::LessThan => {
-                let val = filter
-                    .value
-                    .as_ref()
-                    .and_then(Self::soql_value)
-                    .unwrap_or_else(|| "null".to_string());
-                format!("{} < {}", field, val)
-            }
-            FlowRecordFilterOperator::LessThanOrEqualTo => {
-                let val = filter
-                    .value
-                    .as_ref()
-                    .and_then(Self::soql_value)
-                    .unwrap_or_else(|| "null".to_string());
-                format!("{} <= {}", field, val)
-            }
-            FlowRecordFilterOperator::Contains => {
-                let val = filter
-                    .value
-                    .as_ref()
-                    .and_then(|v| Self::like_value(v, "%", "%"))
-                    .unwrap_or_else(|| "null".to_string());
-                format!("{} LIKE {}", field, val)
-            }
-            FlowRecordFilterOperator::EndsWith => {
-                let val = filter
-                    .value
-                    .as_ref()
-                    .and_then(|v| Self::like_value(v, "%", ""))
-                    .unwrap_or_else(|| "null".to_string());
-                format!("{} LIKE {}", field, val)
-            }
-            FlowRecordFilterOperator::StartsWith => {
-                let val = filter
-                    .value
-                    .as_ref()
-                    .and_then(|v| Self::like_value(v, "", "%"))
-                    .unwrap_or_else(|| "null".to_string());
-                format!("{} LIKE {}", field, val)
             }
         }
     }
@@ -204,7 +91,7 @@ impl FlowRecordLookup {
         // WHERE clause
         if let Some(ref filters) = self.filters && !filters.is_empty() {
             let filter_parts: Vec<String> =
-                filters.iter().map(Self::format_filter).collect();
+                filters.iter().map(|f| f.to_apex()).collect();
 
             let where_part = if let Some(ref logic) = self.filter_logic {
                 Self::apply_filter_logic(logic, &filter_parts)
@@ -217,7 +104,7 @@ impl FlowRecordLookup {
 
         // ORDER BY
         if let Some(ref sf) = self.sort_field {
-            let order = self.sort_order.as_deref().unwrap_or("ASC");
+            let order = self.sort_order.as_ref().unwrap_or(&SortOrder::Asc);
             soql.push_str(&format!(" ORDER BY {} {}", sf, order));
         }
 

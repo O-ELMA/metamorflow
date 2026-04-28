@@ -6,13 +6,27 @@ pub enum SortOrder {
     Desc,
 }
 
-impl Serialize for SortOrder {
-    fn serialize<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        let s = match self {
+impl SortOrder {
+    fn as_str(&self) -> &'static str {
+        match self {
             Self::Asc => "Asc",
             Self::Desc => "Desc",
-        };
-        serializer.serialize_str(s)
+        }
+    }
+}
+
+impl Serialize for SortOrder {
+    fn serialize<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        serializer.serialize_str(self.as_str())
+    }
+}
+
+impl std::fmt::Display for SortOrder {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        match self {
+            Self::Asc => f.write_str("ASC"),
+            Self::Desc => f.write_str("DESC"),
+        }
     }
 }
 
