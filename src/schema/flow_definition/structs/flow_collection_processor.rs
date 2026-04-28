@@ -12,7 +12,7 @@ pub struct FlowCollectionProcessor {
     pub collection_reference: Option<String>,
     #[serde(rename = "conditionLogic")]
     pub condition_logic: Option<String>,
-    pub conditions: Option< Vec<FlowCondition>>,
+    pub conditions: Option<Vec<FlowCondition>>,
     pub connector: Option<FlowConnector>,
     pub formula: Option<String>,
     pub limit: Option<i32>,

@@ -106,21 +106,21 @@ impl FlowStart {
             Some(FlowTriggerType::RecordBeforeSave) | Some(FlowTriggerType::RecordAfterSave) => {
                 if input_params.is_empty() {
                     format!(
-                        "public static {} execute(List<{}> newRecords, Map<Id, {}> oldMap)",
+                        "public static {} execute(Map<Id, {}> newMap, Map<Id, {}> oldMap)",
                         return_type, object, object
                     )
                 } else {
                     format!(
-                        "public static {} execute(List<{}> newRecords, Map<Id, {}> oldMap, {})",
+                        "public static {} execute(Map<Id, {}> newMap, Map<Id, {}> oldMap, {})",
                         return_type, object, object, input_params.join(", ")
                     )
                 }
             }
             Some(FlowTriggerType::RecordBeforeDelete) => {
                 if input_params.is_empty() {
-                    format!("public static {} execute(List<{}> oldRecords)", return_type, object)
+                    format!("public static {} execute(Map<Id, {}> oldMap)", return_type, object)
                 } else {
-                    format!("public static {} execute(List<{}> oldRecords, {})", return_type, object, input_params.join(", "))
+                    format!("public static {} execute(Map<Id, {}> oldMap, {})", return_type, object, input_params.join(", "))
                 }
             }
             _ => {

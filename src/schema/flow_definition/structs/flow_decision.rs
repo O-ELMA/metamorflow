@@ -50,4 +50,44 @@ impl FlowDecision {
 
         branches
     }
+
+    pub fn to_apex(&self) -> String {
+        let mut result = String::new();
+
+        for (i, rule) in self.rules.iter().enumerate() {
+            let condition = rule.to_apex();
+            let target = rule
+                .connector
+                .as_ref()
+                .map(|c| c.target_reference.as_str())
+                .unwrap_or("");
+
+            if i == 0 {
+                result.push_str(&format!("if ({}) {{\n", condition));
+            } else {
+                result.push_str(&format!("}} else if ({}) {{\n", condition));
+            }
+
+            if target.is_empty() {
+                result.push_str("    // terminal branch\n");
+            } else {
+                result.push_str(&format!("    // → {}\n", target));
+            }
+        }
+
+        if self.rules.is_empty() {
+            // Decision with no rules — just a passthrough default
+            result.push_str(&format!(
+                "// Decision '{}': unconditional → {}\n",
+                self.name, self.default_connector.target_reference
+            ));
+        } else {
+            let default_target = &self.default_connector.target_reference;
+            result.push_str("} else {\n");
+            result.push_str(&format!("    // → {}\n", default_target));
+            result.push_str("}\n");
+        }
+
+        result
+    }
 }

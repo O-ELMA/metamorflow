@@ -263,20 +263,35 @@ fn handle_decision(
         return (String::new(), convergence);
     }
 
-    let mut result = String::new();
-    let mut first = true;
+    // Look up the decision struct to access rules for condition expressions
+    let decision = match processed.node_map.get(decision_name) {
+        Some(FlowNodeKind::Decision(i)) => {
+            processed.flow.decisions.as_ref().and_then(|d| d.get(*i))
+        }
+        _ => None,
+    };
 
-    for (rule_name, target, is_default) in &branches {
+    let mut result = String::new();
+
+    for (i, (rule_name, target, is_default)) in branches.iter().enumerate() {
+        // Use the rule's real condition expression, fall back to placeholder
+        let condition = if *is_default {
+            None
+        } else {
+            decision
+                .and_then(|d| d.rules.get(i))
+                .map(|r| r.to_apex())
+                .or_else(|| Some(format!("/* {} */", rule_name)))
+        };
+
         if *is_default {
             result.push_str(&ctx.indented_line("} else {"));
-        } else if first {
-            result.push_str(&ctx.indented_line(&format!("if (/* {} */) {{", rule_name)));
-            first = false;
+        } else if i == 0 {
+            let cond = condition.as_deref().unwrap_or("true");
+            result.push_str(&ctx.indented_line(&format!("if ({}) {{", cond)));
         } else {
-            result.push_str(&ctx.indented_line(&format!(
-                "}} else if (/* {} */) {{",
-                rule_name
-            )));
+            let cond = condition.as_deref().unwrap_or("true");
+            result.push_str(&ctx.indented_line(&format!("}} else if ({}) {{", cond)));
         }
 
         ctx.indent();
