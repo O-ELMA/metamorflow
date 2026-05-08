@@ -89,8 +89,28 @@ fn generate_content(processed: &mut ProcessedFlow<'_>, name: &str) -> String {
         result.push_str(&ctx.indented_line("Map<String, Object> result = new Map<String, Object>();"));
     }
 
+    // Trigger body: wrap in for loop over trigger records, with entry condition guard
+    if let Some(loop_line) = flow.start.trigger_loop() {
+        result.push_str(&ctx.indented_line(&loop_line));
+        ctx.indent();
+
+        if let Some(condition) = flow.start.entry_condition() {
+            result.push_str(&ctx.indented_line(&format!("if ({}) {{", condition)));
+            ctx.indent();
+        }
+    }
+
     // Flow execution body via graph traversal
     result.push_str(&generate_body(processed, &mut ctx));
+
+    if flow.start.is_trigger() {
+        if flow.start.entry_condition().is_some() {
+            ctx.dedent();
+            result.push_str(&ctx.indented_line("}"));
+        }
+        ctx.dedent();
+        result.push_str(&ctx.indented_line("}"));
+    }
 
     // If there are output variables, populate result map and return
     if has_output {
@@ -188,10 +208,6 @@ fn node_apex(
             Some(items) => items.get(i).map(|item| try_to_apex(&|| item.to_apex(), name)),
             None => None,
         },
-        FlowNodeKind::OrchestratedStage(i) => match &flow.orchestrated_stages {
-            Some(items) => items.get(i).map(|item| try_to_apex(&|| item.to_apex(), name)),
-            None => None,
-        },
         FlowNodeKind::RecordCreate(i) => match &flow.record_creates {
             Some(items) => items.get(i).map(|item| try_to_apex(&|| item.to_apex(), name)),
             None => None,
@@ -209,10 +225,6 @@ fn node_apex(
             None => None,
         },
         FlowNodeKind::RecordUpdate(i) => match &flow.record_updates {
-            Some(items) => items.get(i).map(|item| try_to_apex(&|| item.to_apex(), name)),
-            None => None,
-        },
-        FlowNodeKind::Step(i) => match &flow.steps {
             Some(items) => items.get(i).map(|item| try_to_apex(&|| item.to_apex(), name)),
             None => None,
         },

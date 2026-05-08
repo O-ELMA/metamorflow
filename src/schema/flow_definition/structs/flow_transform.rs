@@ -19,3 +19,9 @@ pub struct FlowTransform {
     #[serde(rename = "transformValues")]
     pub transform_values: Vec<FlowTransformValue>,
 }
+
+impl FlowTransform {
+    pub fn to_apex(self: &Self) -> String {
+        todo!()
+    }
+}

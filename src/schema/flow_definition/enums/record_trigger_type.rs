@@ -38,3 +38,15 @@ impl<'de> Deserialize<'de> for RecordTriggerType {
         }
     }
 }
+
+impl RecordTriggerType {
+    pub fn to_apex(&self) -> &'static [&'static str] {
+        match self {
+            Self::Create => &["insert"],
+            Self::Update => &["update"],
+            Self::CreateAndUpdate => &["insert", "update"],
+            Self::Delete => &["delete"],
+            Self::None => &[],
+        }
+    }
+}

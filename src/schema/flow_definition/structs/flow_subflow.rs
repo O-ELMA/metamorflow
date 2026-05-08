@@ -15,3 +15,9 @@ pub struct FlowSubflow {
     #[serde(rename = "storeOutputAutomatically")]
     pub store_output_automatically: Option<bool>,
 }
+
+impl FlowSubflow {
+    pub fn to_apex(self: &Self) -> String {
+        todo!()
+    }
+}

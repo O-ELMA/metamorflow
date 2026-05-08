@@ -11,14 +11,12 @@ pub enum FlowNodeKind {
     CustomError(usize),
     Decision(usize),
     Loop(usize),
-    OrchestratedStage(usize),
     RecordCreate(usize),
     RecordDelete(usize),
     RecordLookup(usize),
     RecordRollback(usize),
     RecordUpdate(usize),
     Screen(usize),
-    Step(usize),
     Subflow(usize),
     Transform(usize),
     Wait(usize),
@@ -37,16 +35,12 @@ impl FlowNodeKind {
             FlowNodeKind::CustomError(i) => &flow.custom_errors.as_ref().unwrap()[*i].name,
             FlowNodeKind::Decision(i) => &flow.decisions.as_ref().unwrap()[*i].name,
             FlowNodeKind::Loop(i) => &flow.loops.as_ref().unwrap()[*i].name,
-            FlowNodeKind::OrchestratedStage(i) => {
-                &flow.orchestrated_stages.as_ref().unwrap()[*i].name
-            }
             FlowNodeKind::RecordCreate(i) => &flow.record_creates.as_ref().unwrap()[*i].name,
             FlowNodeKind::RecordDelete(i) => &flow.record_deletes.as_ref().unwrap()[*i].name,
             FlowNodeKind::RecordLookup(i) => &flow.record_lookups.as_ref().unwrap()[*i].name,
             FlowNodeKind::RecordRollback(i) => &flow.record_rollbacks.as_ref().unwrap()[*i].name,
             FlowNodeKind::RecordUpdate(i) => &flow.record_updates.as_ref().unwrap()[*i].name,
             FlowNodeKind::Screen(i) => &flow.screens.as_ref().unwrap()[*i].name,
-            FlowNodeKind::Step(i) => &flow.steps.as_ref().unwrap()[*i].name,
             FlowNodeKind::Subflow(i) => &flow.subflows.as_ref().unwrap()[*i].name,
             FlowNodeKind::Transform(i) => &flow.transforms.as_ref().unwrap()[*i].name,
             FlowNodeKind::Wait(i) => &flow.waits.as_ref().unwrap()[*i].name,
@@ -70,12 +64,6 @@ impl FlowNodeKind {
             FlowNodeKind::CustomError(i) => Some(&flow.custom_errors.as_ref()?.get(*i)?.connector),
             FlowNodeKind::Decision(i) => Some(&flow.decisions.as_ref()?.get(*i)?.default_connector),
             FlowNodeKind::Loop(i) => flow.loops.as_ref()?.get(*i)?.next_value_connector.as_ref(),
-            FlowNodeKind::OrchestratedStage(i) => flow
-                .orchestrated_stages
-                .as_ref()?
-                .get(*i)?
-                .connector
-                .as_ref(),
             FlowNodeKind::RecordCreate(i) => {
                 flow.record_creates.as_ref()?.get(*i)?.connector.as_ref()
             }
@@ -92,7 +80,6 @@ impl FlowNodeKind {
                 flow.record_updates.as_ref()?.get(*i)?.connector.as_ref()
             }
             FlowNodeKind::Screen(i) => flow.screens.as_ref()?.get(*i)?.connector.as_ref(),
-            FlowNodeKind::Step(i) => flow.steps.as_ref()?.get(*i)?.connectors.first(),
             FlowNodeKind::Subflow(i) => flow.subflows.as_ref()?.get(*i)?.connector.as_ref(),
             FlowNodeKind::Transform(i) => flow.transforms.as_ref()?.get(*i)?.connector.first(),
             FlowNodeKind::Wait(i) => flow.waits.as_ref()?.get(*i)?.default_connector.as_ref(),

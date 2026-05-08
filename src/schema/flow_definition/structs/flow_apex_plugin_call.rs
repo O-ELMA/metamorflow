@@ -14,3 +14,9 @@ pub struct FlowApexPluginCall {
     #[serde(rename = "outputParameters")]
     pub output_parameters: Vec<FlowApexPluginCallOutputParameter>,
 }
+
+impl FlowApexPluginCall {
+    pub fn to_apex(self: &Self) -> String {
+        todo!()
+    }
+}

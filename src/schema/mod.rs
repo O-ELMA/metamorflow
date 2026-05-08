@@ -14,6 +14,7 @@ pub mod flow_definition {
         pub mod flow_scheduled_path_type;
         pub mod flow_screen_field_inputs_revisited;
         pub mod flow_screen_field_type;
+        pub mod flow_collection_processor_type;
         pub mod flow_sort_order;
         pub mod flow_stage_step_assignee_type;
         pub mod flow_trigger_type;
@@ -34,6 +35,7 @@ pub mod flow_definition {
         pub use flow_scheduled_path_type::FlowScheduledPathType;
         pub use flow_screen_field_inputs_revisited::FlowScreenFieldInputsRevisited;
         pub use flow_screen_field_type::FlowScreenFieldType;
+        pub use flow_collection_processor_type::FlowCollectionProcessorType;
         pub use flow_sort_order::SortOrder;
         pub use flow_stage_step_assignee_type::FlowStageStepAssigneeType;
         pub use flow_trigger_type::FlowTriggerType;
@@ -86,7 +88,6 @@ pub mod flow_definition {
         pub mod flow_metadata_value;
         pub mod flow_node;
         pub mod flow_node_group;
-        pub mod flow_orchestrated_stage;
         pub mod flow_output_field_assignment;
         pub mod flow_output_parameter;
         pub mod flow_record_create;
@@ -120,7 +121,6 @@ pub mod flow_definition {
         pub mod flow_stage_step_output_parameter;
         pub mod flow_start;
         pub mod flow_start_input_parameter;
-        pub mod flow_step;
         pub mod flow_subflow;
         pub mod flow_subflow_input_assignment;
         pub mod flow_subflow_output_assignment;
@@ -179,7 +179,6 @@ pub mod flow_definition {
         pub use flow_metadata_value::FlowMetadataValue;
         pub use flow_node::FlowNode;
         pub use flow_node_group::FlowNodeGroup;
-        pub use flow_orchestrated_stage::FlowOrchestratedStage;
         pub use flow_output_field_assignment::FlowOutputFieldAssignment;
         pub use flow_output_parameter::FlowOutputParameter;
         pub use flow_record_create::FlowRecordCreate;
@@ -213,7 +212,6 @@ pub mod flow_definition {
         pub use flow_stage_step_output_parameter::FlowStageStepOutputParameter;
         pub use flow_start::FlowStart;
         pub use flow_start_input_parameter::FlowStartInputParameter;
-        pub use flow_step::FlowStep;
         pub use flow_subflow::FlowSubflow;
         pub use flow_subflow_input_assignment::FlowSubflowInputAssignment;
         pub use flow_subflow_output_assignment::FlowSubflowOutputAssignment;

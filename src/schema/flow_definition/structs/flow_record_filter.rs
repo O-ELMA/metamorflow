@@ -9,8 +9,6 @@ pub struct FlowRecordFilter {
 }
 
 impl FlowRecordFilter {
-    /// Formats a `FlowElementReferenceOrValue` for use in a SOQL WHERE clause.
-    /// Variable references get `:` prefix for inline SOQL bind variables.
     fn soql_value(value: &FlowElementReferenceOrValue) -> Option<String> {
         if let Some(ref v) = value.element_reference {
             Some(format!(":{}", v))
@@ -19,7 +17,6 @@ impl FlowRecordFilter {
         }
     }
 
-    /// Like `soql_value`, but wraps string literals with LIKE wildcard prefix/suffix.
     fn like_value(
         value: &FlowElementReferenceOrValue,
         prefix: &str,

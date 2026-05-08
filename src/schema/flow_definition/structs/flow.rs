@@ -2,9 +2,9 @@ use super::{
     FlowActionCall, FlowApexPluginCall, FlowAssignment, FlowChoice, FlowCollectionFilterCriteria,
     FlowCollectionProcessor, FlowConstant, FlowCustomError, FlowCustomProperty, FlowDecision,
     FlowDynamicChoiceSet, FlowExitRule, FlowExperiment, FlowFormula, FlowLoop,
-    FlowMetadataValue, FlowNodeGroup, FlowOrchestratedStage,
+    FlowMetadataValue, FlowNodeGroup,
     FlowRecordCreate, FlowRecordDelete, FlowRecordLookup, FlowRecordRollback, FlowRecordUpdate,
-    FlowScreen, FlowStage, FlowStart, FlowStep, FlowSubflow, FlowTextTemplate,
+    FlowScreen, FlowStage, FlowStart, FlowSubflow, FlowTextTemplate,
     FlowTransform, FlowWait, FlowVariable,
 };
 use super::super::enums::{FlowRunInMode, FlowEnvironment, FlowProcessType, FlowVersionStatus};
@@ -60,8 +60,6 @@ pub struct Flow {
     pub loops: Option<Vec<FlowLoop>>,
     #[serde(rename = "migratedFromWorkflowRuleName")]
     pub migrated_from_workflow_rule_name: Option<String>,
-    #[serde(rename = "orchestratedStages")]
-    pub orchestrated_stages: Option<Vec<FlowOrchestratedStage>>,
     #[serde(rename = "processMetadataValues")]
     pub process_metadata_values: Option<Vec<FlowMetadataValue>>,
     #[serde(rename = "processType")]
@@ -85,7 +83,6 @@ pub struct Flow {
     #[serde(rename = "startElementReference")]
     pub start_element_reference: Option<String>,
     pub status: Option<FlowVersionStatus>,
-    pub steps: Option<Vec<FlowStep>>,
     pub subflows: Option<Vec<FlowSubflow>>,
     #[serde(rename = "textTemplates")]
     pub text_templates: Option<Vec<FlowTextTemplate>>,
@@ -142,11 +139,6 @@ impl Flow {
                 node_map.insert(item.name.clone(), FlowNodeKind::Loop(i));
             }
         }
-        if let Some(ref items) = self.orchestrated_stages {
-            for (i, item) in items.iter().enumerate() {
-                node_map.insert(item.name.clone(), FlowNodeKind::OrchestratedStage(i));
-            }
-        }
         if let Some(ref items) = self.record_creates {
             for (i, item) in items.iter().enumerate() {
                 node_map.insert(item.name.clone(), FlowNodeKind::RecordCreate(i));
@@ -175,11 +167,6 @@ impl Flow {
         if let Some(ref items) = self.screens {
             for (i, item) in items.iter().enumerate() {
                 node_map.insert(item.name.clone(), FlowNodeKind::Screen(i));
-            }
-        }
-        if let Some(ref items) = self.steps {
-            for (i, item) in items.iter().enumerate() {
-                node_map.insert(item.name.clone(), FlowNodeKind::Step(i));
             }
         }
         if let Some(ref items) = self.subflows {

@@ -15,3 +15,9 @@ pub struct FlowWait {
     #[serde(rename = "waitEvents")]
     pub wait_events: Option<Vec<FlowWaitEvent>>,
 }
+
+impl FlowWait {
+    pub fn to_apex(self: &Self) -> String {
+        todo!()
+    }
+}
